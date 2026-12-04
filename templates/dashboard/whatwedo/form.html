@@ -9,7 +9,7 @@
 
   <form method="POST"
         enctype="multipart/form-data"
-        class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-lg space-y-8">
+        class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-lg space-y-8">
     {% csrf_token %}
 
     <!-- Header -->
@@ -128,7 +128,7 @@
     </div>
 
     <!-- Actions -->
-    <div class="flex justify-between items-center pt-6 border-t border-slate-800">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-6 border-t border-slate-800">
 
       <a href="{% url 'dashboard:what_we_do_list' %}"
          class="text-slate-400 hover:text-slate-200 transition">

@@ -19,7 +19,7 @@
 <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
 
   <!-- Total Members -->
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
     <p class="text-sm text-slate-400">Members</p>
     <h3 class="text-3xl font-bold text-indigo-400 mt-3">
       {{ total_members }}
@@ -27,7 +27,7 @@
   </div>
 
   <!-- Total Events -->
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
     <p class="text-sm text-slate-400">Events</p>
     <h3 class="text-3xl font-bold text-emerald-400 mt-3">
       {{ total_events }}
@@ -35,7 +35,7 @@
   </div>
 
   <!-- Total Projects -->
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
     <p class="text-sm text-slate-400">Projects</p>
     <h3 class="text-3xl font-bold text-amber-400 mt-3">
       {{ total_projects}}
@@ -43,7 +43,7 @@
   </div>
 
   <!-- Resources -->
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
     <p class="text-sm text-slate-400">Resources</p>
     <h3 class="text-3xl font-bold text-sky-400 mt-3">
       {{ total_resources }}
@@ -56,7 +56,7 @@
 <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
 
   <!-- Quick Actions -->
-  <div class="xl:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-6">
+  <div class="xl:col-span-2 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
     <h2 class="text-lg font-semibold text-slate-100 mb-4">
       Quick Actions
     </h2>
@@ -66,19 +66,19 @@
       <a href="{% url 'dashboard:member_create' %}"
          class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl
                 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition">
-        ➕ Add Member
+        <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>Add Member
       </a>
 
       <a href="{% url 'dashboard:event_create' %}"
          class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl
                 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition">
-        📅 Create Event
+        <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>Create Event
       </a>
 
       <a href="{% url 'dashboard:session_create' %}"
          class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl
                 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition">
-        🗓️ New Session
+        <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>New Session
       </a>
       {% elif is_member %}
       <a href="{% url 'dashboard:my_project' %}"
@@ -90,20 +90,20 @@
       <a href="{% url 'dashboard:event_list' %}"
          class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl
                 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition">
-        📅 View Events
+        <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18"/></svg>View Events
       </a>
 
       <a href="{% url 'dashboard:session_list' %}"
          class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl
                 bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition">
-        🗓️ View Sessions
+        <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>View Sessions
       </a>
       {% endif %}
     </div>
   </div>
 
   <!-- System Status / Info -->
-  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+  <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6">
     <h2 class="text-lg font-semibold text-slate-100 mb-4">
       Overview
     </h2>
@@ -144,21 +144,21 @@
 </div>
 
 <!-- Activity Graph -->
-<div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mt-10">
+<div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 mt-10">
   <h2 class="text-lg font-semibold text-slate-100 mb-4">
     Activities Over Time
   </h2>
 
   <!-- Filter Dropdown -->
   <div class="mb-4">
-    <select id="activity-range" class="rounded-md bg-slate-800 text-slate-100 px-3 py-1">
+    <select id="activity-range" class="min-h-11 rounded-md bg-slate-800 text-slate-100 px-3 py-1">
       <option value="30" selected>Last 30 Days</option>
       <option value="90">Last 90 Days</option>
       <option value="365">Last Year</option>
     </select>
   </div>
 
-  <canvas id="activityChart" class="w-full h-64"></canvas>
+  <canvas id="activityChart" class="h-56 w-full sm:h-64"></canvas>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>

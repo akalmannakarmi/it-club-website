@@ -22,7 +22,7 @@ A Django-based CMS website for a college IT Club. It combines:
 It is designed to be *flexible and reusable for other clubs*: club identity,
 section visibility and content are all data-driven, not hardcoded.
 
-> Celery and Redis were removed — see
+> Celery and Redis were removed: see
 > [`celery-redis-removal.md`](celery-redis-removal.md) for why and how to bring
 > them back if ever needed.
 
@@ -43,7 +43,7 @@ section visibility and content are all data-driven, not hardcoded.
 - **Framework:** Django 5.2 / Python 3.14
 - **Database:** MySQL in Docker/production, SQLite by default locally
   (`DATABASE_MODE` env switch)
-- **Background tasks:** none — Celery + Redis were removed
+- **Background tasks:** none: Celery + Redis were removed
   ([`celery-redis-removal.md`](celery-redis-removal.md))
 - **Auth:** login by **email** (no username), roles are Django `Group`s
   (`"Admin"`, `"Member"`)

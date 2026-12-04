@@ -23,7 +23,7 @@ sequenceDiagram
     I->>DB: Events: major (is_major=True, top 10)
     I->>DB: Projects (display=True, by order, top 10)
     I->>DB: Resources (display=True, by order, top 10)
-    I-->>V: index.html — includes each section only if its show_* flag is true
+    I-->>V: index.html: includes each section only if its show_* flag is true
 ```
 
 - The navbar title/icon come from the cached `page_settings` context
@@ -62,7 +62,7 @@ sequenceDiagram
 ```
 
 Key rules:
-- An unapproved (`is_active=False`) member **cannot log in** — `authenticate()`
+- An unapproved (`is_active=False`) member **cannot log in**: `authenticate()`
   rejects them.
 - Admins can also deactivate, create, edit, or delete members from the
   dashboard; create/edit uses `MemberForm` (which includes `is_active`).
@@ -99,7 +99,7 @@ sequenceDiagram
 
 ---
 
-## 4. Member dashboard — analytics
+## 4. Member dashboard: analytics
 
 ```mermaid
 sequenceDiagram
@@ -217,7 +217,7 @@ absolute and branded).
 
 ## 9. Background tasks
 
-There are none. Celery + Redis were removed — see
+There are none. Celery + Redis were removed: see
 [`celery-redis-removal.md`](celery-redis-removal.md) for the record and how to
 re-enable them if a real background job ever appears.
 

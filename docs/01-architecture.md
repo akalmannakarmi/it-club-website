@@ -64,14 +64,14 @@ flowchart TB
 
 - Python 3.14, Django 5.2.9
 - SQLite (local default) / MySQL 8.0 (Docker, prod)
-- Whitenoise (manifest static serving — `collectstatic` required in prod)
-- PyMySQL (MySQL driver — installed via `config/__init__.py`, do **not** add `mysqlclient`)
+- Whitenoise (manifest static serving: `collectstatic` required in prod)
+- PyMySQL (MySQL driver: installed via `config/__init__.py`, do **not** add `mysqlclient`)
 - Pillow (image fields), Gunicorn (production WSGI)
 - Tailwind CDN + Swiper + AOS (public site), Chart.js (dashboard)
 - Docker Compose (web + db)
 - GitHub Actions → Docker Hub → Kubernetes
 
-No Celery or Redis — they were removed (see
+No Celery or Redis: they were removed (see
 [`celery-redis-removal.md`](celery-redis-removal.md)).
 
 ## Django apps
@@ -81,7 +81,7 @@ Each Django app owns one concern. All content models inherit
 
 | App | Responsibility | Key models |
 |---|---|---|
-| `config` | Project settings, root URLs, WSGI/ASGI, MySQL shim | — |
+| `config` | Project settings, root URLs, WSGI/ASGI, MySQL shim |: |
 | `audit` | Abstract `BaseModel`, `AuditLog`, thread-local current-user middleware | `AuditLog` |
 | `user` | Custom email-based `User`, login/register/profile/password-reset, group mixins, email sender | `User` |
 | `pages` | Public homepage + site-wide config + section content | `PageSettings`, `AboutUs`, `WhatWeDo` |
@@ -89,7 +89,7 @@ Each Django app owns one concern. All content models inherit
 | `events` | Event showcase | `Event` |
 | `resources` | Learning-material showcase (files/links) | `Resource` |
 | `attendance` | Meeting/session attendance | `Session` |
-| `dashboard` | Member dashboard: CRUD for everything, analytics, attendance views | (no own models — drives the others) |
+| `dashboard` | Member dashboard: CRUD for everything, analytics, attendance views | (no own models: drives the others) |
 
 ## URL map
 
@@ -101,7 +101,7 @@ Root URLconf lives in `config/urls.py`:
 | `/accounts/` | `user` | login, logout, register, `/me/` profile, `/users/`, password-reset suite |
 | `/dashboard/` | `dashboard` | analytics, page/about settings, members, what-we-do, events, projects, resources, sessions, attendance, audit |
 | `/admin/` | Django admin | built-in superuser admin |
-| `/media/` | — | only mounted in `DEBUG` |
+| `/media/` |: | only mounted in `DEBUG` |
 
 The dashboard's full route table is in `dashboard/urls.py`; the user routes in
 `user/urls.py`; the public routes in `pages/urls.py`.
@@ -130,9 +130,9 @@ entries without every caller passing the user explicitly.
 
 Every template render additionally receives:
 
-- `page_settings` — the cached singleton `PageSettings` (1h LocMemCache), via
+- `page_settings`: the cached singleton `PageSettings` (1h LocMemCache), via
   `pages/context_processors.py`;
-- `is_admin` / `is_member` — booleans derived from the user's `Group`
+- `is_admin` / `is_member`: booleans derived from the user's `Group`
   membership, via `user/context_processors.py`.
 
 ## Settings decisions (summary)
@@ -149,9 +149,9 @@ Full details and rationale live in [`03-logical-decisions.md`](03-logical-decisi
 
 Two ways the system runs:
 
-1. **Local / Docker Compose** (`docker-compose.yml`) — services `web`
+1. **Local / Docker Compose** (`docker-compose.yml`): services `web`
    (entrypoint) and `db` (MySQL 8, healthcheck).
-2. **Production (Kubernetes)** — pushed automatically on every merge to
+2. **Production (Kubernetes)**: pushed automatically on every merge to
    `main`:
 
 ```mermaid

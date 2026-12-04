@@ -8,7 +8,7 @@
 
 {% include "pages/default/navbar.html" %}
 
-<section class="min-h-screen bg-brand-50 pt-28 pb-24">
+<section class="min-h-dvh bg-brand-50 pb-16 pt-24 sm:pb-24 sm:pt-28">
   <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
     <a href="{% url 'projects' %}" class="inline-flex h-10 items-center gap-2 text-sm font-semibold text-brand-600 transition-colors duration-150 hover:text-brand-700">
       <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
@@ -21,16 +21,16 @@
           src="{% if project.image %}{{ project.image.url }}{% else %}{% static 'image/project-default.png' %}{% endif %}"
           onerror="this.onerror=null;this.src='{% static 'image/project-default.png' %}'"
           alt="{{ project.title }}"
-          class="h-72 w-full object-cover sm:h-96"
+          class="h-72 w-full object-cover sm:h-56 sm:h-72 lg:h-96"
         >
       </div>
 
-      <div class="p-6 sm:p-10">
+      <div class="p-5 sm:p-10">
         <span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-brand-600">
           <span class="h-px w-8 bg-accent-500"></span>
           Project
         </span>
-        <h1 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink sm:text-4xl">{{ project.title }}</h1>
+        <h1 class="mt-4 font-heading text-3xl font-bold tracking-tight text-ink sm:text-3xl sm:text-4xl">{{ project.title }}</h1>
         {% if project.caption %}
           <p class="mt-4 text-lg leading-relaxed text-slate-600">{{ project.caption }}</p>
         {% endif %}
