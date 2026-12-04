@@ -13,9 +13,9 @@
   </div>
 
   <a href="{% url 'dashboard:member_create' %}" 
-     class="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+     class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-xl max-md:min-h-11
             bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition">
-    ➕ Add Member
+    <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>Add Member
   </a>
 </div>
 
@@ -27,12 +27,12 @@
   <!-- Search -->
   <input type="text" name="search" value="{{ request.GET.search }}" 
          placeholder="Search name or email"
-         class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2
+         class="min-h-11 w-full min-w-0 text-base bg-slate-950 border border-slate-800 rounded-xl px-4 py-2
                 text-slate-200 placeholder:text-slate-500 focus:outline-none
                 focus:ring-2 focus:ring-indigo-500">
 
   <!-- Faculty -->
-  <select name="faculty" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2
+  <select name="faculty" class="min-h-11 w-full min-w-0 text-base bg-slate-950 border border-slate-800 rounded-xl px-4 py-2
                                  text-slate-200 focus:outline-none">
     <option value="">All Faculties</option>
     {% for value, label in faculty_choices %}
@@ -43,7 +43,7 @@
   </select>
 
   <!-- Batch -->
-  <select name="batch" class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2
+  <select name="batch" class="min-h-11 w-full min-w-0 text-base bg-slate-950 border border-slate-800 rounded-xl px-4 py-2
                               text-slate-200 focus:outline-none">
     <option value="">All Batches</option>
     {% for value, label in batch_choices %}
@@ -54,18 +54,16 @@
   </select>
 
   <!-- Submit -->
-  <button type="submit" 
-          class="bg-indigo-600 hover:bg-indigo-700 transition rounded-xl px-4 py-2 font-semibold">
+  <button type="submit" class="max-md:min-h-11 bg-indigo-600 hover:bg-indigo-700 transition rounded-xl px-4 py-2 font-semibold">
     Filter
   </button>
 
 </form>
 
 <!-- Table -->
-<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-
-  <table class="w-full text-sm">
-    <thead class="bg-slate-800 text-slate-300">
+<div class="bg-transparent md:overflow-hidden md:rounded-2xl md:border md:border-slate-800 md:bg-slate-900">
+  <table class="block w-full min-w-0 text-sm md:table">
+    <thead class="hidden bg-slate-800 text-slate-300 md:table-header-group">
       <tr>
         <th class="px-4 py-3 text-left">Name</th>
         <th class="px-4 py-3">Faculty</th>
@@ -76,19 +74,15 @@
       </tr>
     </thead>
 
-    <tbody class="divide-y divide-slate-800">
+    <tbody class="block min-w-0 md:table-row-group">
       {% for member in members %}
-      <tr class="hover:bg-slate-800/40 transition">
-        <td class="px-4 py-3">
-          <div class="font-medium text-slate-100">{{ member.first_name }} {{ member.last_name }}</div>
-          <div class="text-xs text-slate-400">{{ member.email }}</div>
-        </td>
-        <td class="px-4 py-3 text-center">{{ member.get_faculty_display }}</td>
-        <td class="px-4 py-3 text-center">{{ member.batch }}</td>
-        <td class="px-4 py-3 text-center">{{ member.phone }}</td>
-        <td class="px-4 py-3 text-center flex items-center justify-center gap-2">
-
-        {% if member.is_active %}
+      <tr class="mb-4 block rounded-2xl border border-slate-800 bg-slate-900 p-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:bg-transparent md:p-0 md:transition md:hover:bg-slate-800/40">
+        <td class="block min-w-0 border-b border-slate-800/60 pb-3 md:table-cell md:border-0 md:px-4 md:py-3"><div class="min-w-0 break-words"><div class="font-medium text-slate-100">{{ member.first_name }} {{ member.last_name }}</div>
+          <div class="text-xs text-slate-400">{{ member.email }}</div></div></td>
+        <td class="flex min-w-0 items-start justify-between gap-3 border-b border-slate-800/60 py-2 last:border-0 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Faculty</span><span class="min-w-0 break-words text-right md:text-left">{{ member.get_faculty_display }}</span></td>
+        <td class="flex min-w-0 items-start justify-between gap-3 border-b border-slate-800/60 py-2 last:border-0 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Batch</span><span class="min-w-0 break-words text-right md:text-left">{{ member.batch }}</span></td>
+        <td class="flex min-w-0 items-start justify-between gap-3 border-b border-slate-800/60 py-2 last:border-0 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Phone</span><span class="min-w-0 break-words text-right md:text-left">{{ member.phone }}</span></td>
+        <td class="flex min-w-0 items-start justify-between gap-3 border-b border-slate-800/60 py-2 last:border-0 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Status</span><span class="min-w-0 flex flex-wrap items-center justify-end gap-2 md:justify-center">{% if member.is_active %}
             <!-- Status badge -->
             <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/10 text-emerald-400">
             Active
@@ -99,7 +93,7 @@
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ request.get_full_path }}">
             <button type="submit" 
-                    class="px-3 py-1 text-xs font-semibold rounded-xl bg-red-600 text-white hover:bg-red-700 transition">
+                    class="max-md:min-h-11 px-3 py-1 text-xs font-semibold rounded-xl bg-red-600 text-white hover:bg-red-700 transition">
                 Deactivate
             </button>
             </form>
@@ -115,31 +109,28 @@
             {% csrf_token %}
             <input type="hidden" name="next" value="{{ request.get_full_path }}">
             <button type="submit" 
-                    class="px-3 py-1 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition">
+                    class="max-md:min-h-11 px-3 py-1 text-xs font-semibold rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition">
                 Activate
             </button>
             </form>
 
-        {% endif %}
-        </td>
+        {% endif %}</span></td>
 
-        <td class="px-4 py-3 text-right">
-          <div class="flex items-center justify-end gap-3">
+        <td class="flex min-w-0 flex-wrap items-center justify-end gap-2 border-t border-slate-800/60 pt-3 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Actions</span><div class="flex min-w-0 flex-wrap items-center justify-end gap-2"><div class="flex flex-wrap items-center justify-end gap-2">
             <a href="{% url 'dashboard:member_edit' member.id %}" 
-               class="p-2 rounded-lg hover:bg-indigo-500/10 text-indigo-400 transition">
-               ✏️
+               aria-label="Edit" class="inline-flex items-center justify-center rounded-lg p-2 text-indigo-400 transition hover:bg-indigo-500/10 max-md:h-11 max-md:w-11">
+               <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/></svg>
             </a>
 
             <form method="POST" action="{% url 'dashboard:member_delete' member.id %}">
               {% csrf_token %}
               <button type="submit" 
                       onclick="return confirm('Delete this member?')" 
-                      class="p-2 rounded-lg hover:bg-red-500/10 text-red-400 transition">
-                🗑
+                      aria-label="Delete" class="inline-flex items-center justify-center rounded-lg p-2 text-red-400 transition hover:bg-red-500/10 max-md:h-11 max-md:w-11">
+                <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg>
               </button>
             </form>
-          </div>
-        </td>
+          </div></div></td>
       </tr>
       {% empty %}
       <tr>
@@ -154,17 +145,17 @@
 
 <!-- Pagination -->
 {% if is_paginated %}
-<div class="mt-6 flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3">
+<div class="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
 
   <div class="text-sm text-slate-400">
     Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
   </div>
 
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center justify-center gap-2">
 
     {% if page_obj.has_previous %}
       <a href="?page=1&search={{ request.GET.search }}&faculty={{ request.GET.faculty }}&batch={{ request.GET.batch }}"
-         class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+         class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm sm:inline-flex">
         First
       </a>
 
@@ -194,7 +185,7 @@
       </a>
 
       <a href="?page={{ page_obj.paginator.num_pages }}&search={{ request.GET.search }}&faculty={{ request.GET.faculty }}&batch={{ request.GET.batch }}"
-         class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+         class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm sm:inline-flex">
         Last
       </a>
     {% endif %}

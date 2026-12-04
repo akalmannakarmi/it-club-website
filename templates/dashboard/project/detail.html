@@ -25,8 +25,8 @@
     {% if is_admin %}
     <div class="flex gap-3">
       <a href="{% url 'dashboard:project_edit' project.id %}"
-         class="px-4 py-2 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition">
-        ✏️ Edit
+         class="px-4 py-2 rounded-xl max-md:min-h-11 bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition">
+        <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/></svg> Edit
       </a>
 
       <form method="POST"
@@ -34,8 +34,8 @@
         {% csrf_token %}
         <button type="submit"
                 onclick="return confirm('Delete this project?')"
-                class="px-4 py-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20 transition">
-          🗑 Delete
+                class="px-4 py-2 rounded-xl max-md:min-h-11 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition">
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg> Delete
         </button>
       </form>
     </div>
@@ -100,9 +100,9 @@
       {% if project.link %}
         <a href="{{ project.link }}"
            target="_blank"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl max-md:min-h-11
                   bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 transition">
-          🌐 Visit Live
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Visit Live
         </a>
       {% else %}
         <p class="text-slate-500 text-sm">No live link available.</p>
@@ -116,9 +116,9 @@
       {% if project.repo_link %}
         <a href="{{ project.repo_link }}"
            target="_blank"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl
+           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl max-md:min-h-11
                   bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition">
-          💻 View Code
+          <svg aria-hidden="true" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m9 8-4 4 4 4m6-8 4 4-4 4m-2-10-2 12"/></svg>View Code
         </a>
       {% else %}
         <p class="text-slate-500 text-sm">No repository link.</p>

@@ -42,7 +42,7 @@ table. Any database that already ran the old `django_celery_beat` migrations
 - the recorded `django_celery_beat` migration rows, and
 - the `django_celery_beat_*` tables and the periodic-task row.
 
-These are **orphaned but harmless** — nothing reads or writes them. `migrate`
+These are **orphaned but harmless**: nothing reads or writes them. `migrate`
 won't touch them. If you ever want them gone from an existing database:
 
 ```sql
@@ -76,10 +76,10 @@ redis==7.1.0
 ```
 
 ```python
-# config/settings.py — INSTALLED_APPS
+# config/settings.py: INSTALLED_APPS
 "django_celery_beat",
 
-# config/settings.py — bottom of file
+# config/settings.py: bottom of file
 CELERY_BROKER_URL = os.environ.get("CELERY_BROKER_URL", "redis://localhost:6379/0")
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
@@ -132,7 +132,7 @@ def scrape_task():
 ### 3. Re-create the schedule (the one thing a migration must do)
 
 The old `events.0001_initial` created the periodic task, so that logic can't
-just "come back". **Do not resurrect the old `0001`** — instead add a **new**
+just "come back". **Do not resurrect the old `0001`**: instead add a **new**
 forward migration (e.g. `events/0006`) that recreates the task. It works on
 every database: existing DBs already have `django_celery_beat` applied, fresh
 DBs install it first (the new migration declares the dependency).
@@ -192,7 +192,7 @@ celery -A config beat -l info      # separate terminal/process
 ```
 
 On cPanel you would need a persistent process for the worker and beat, which is
-exactly the complexity this removal avoids — only add it back for a real job.
+exactly the complexity this removal avoids: only add it back for a real job.
 
 ---
 

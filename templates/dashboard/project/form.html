@@ -7,7 +7,7 @@
 <div class="max-w-4xl mx-auto">
 
   <form method="POST" enctype="multipart/form-data"
-        class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-lg space-y-8">
+        class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-lg space-y-8">
     {% csrf_token %}
 
     <h2 class="text-2xl font-semibold text-slate-100">{{ page_title }}</h2>
@@ -18,7 +18,7 @@
       <div class="flex flex-col">
         <label class="text-sm text-slate-300 mb-2">Project Title *</label>
         <input type="text" name="title" value="{{ form.title.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
       </div>
 
       <!-- Supervisor (Custom Single Select) -->
@@ -27,7 +27,7 @@
         <div class="relative">
           <button type="button" id="supervisor-button"
                   class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-left text-slate-200 flex justify-between items-center">
-            <span id="supervisor-label">— Select Supervisor —</span>
+            <span id="supervisor-label">- Select Supervisor -</span>
             <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
             </svg>
@@ -68,21 +68,21 @@
       <div class="flex flex-col md:col-span-2">
         <label class="text-sm text-slate-300 mb-2">Caption</label>
         <input type="text" name="caption" value="{{ form.caption.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <!-- Description -->
       <div class="flex flex-col md:col-span-2">
         <label class="text-sm text-slate-300 mb-2">Description</label>
         <textarea name="description" rows="5"
-                  class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">{{ form.description.value|default_if_none:'' }}</textarea>
+                  class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">{{ form.description.value|default_if_none:'' }}</textarea>
       </div>
 
       <!-- Technology Stack -->
       <div class="flex flex-col md:col-span-2">
         <label class="text-sm text-slate-300 mb-2">Technology Stack</label>
         <textarea name="technology_stack" rows="3"
-                  class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">{{ form.technology_stack.value|default_if_none:'' }}</textarea>
+                  class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">{{ form.technology_stack.value|default_if_none:'' }}</textarea>
       </div>
 
       <!-- Image -->
@@ -101,13 +101,13 @@
       <div class="flex flex-col">
         <label class="text-sm text-slate-300 mb-2">Live Project URL</label>
         <input type="url" name="link" value="{{ form.link.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <div class="flex flex-col">
         <label class="text-sm text-slate-300 mb-2">Repository URL</label>
         <input type="url" name="repo_link" value="{{ form.repo_link.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <!-- Order -->
@@ -136,7 +136,7 @@
     </div>
 
     <!-- Actions -->
-    <div class="flex justify-between items-center pt-6 border-t border-slate-800">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-6 border-t border-slate-800">
       <a href="{% url 'dashboard:project_list' %}" class="text-slate-400 hover:text-slate-200 transition">← Back to Projects</a>
       <div class="flex items-center gap-4">
         <button type="submit" class="px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 transition font-semibold">Save Project</button>

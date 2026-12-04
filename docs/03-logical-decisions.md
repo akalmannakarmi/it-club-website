@@ -6,7 +6,7 @@ decision.
 
 ---
 
-## 1. Custom user model — login by email, no username
+## 1. Custom user model: login by email, no username
 
 **Decision:** `AUTH_USER_MODEL = "user.User"` (`config/settings.py`), a
 subclass of `AbstractUser` with `username = None` and
@@ -27,7 +27,7 @@ username field.
 
 ## 2. Roles are Django `Group`s, not permissions
 
-**Decision:** Exactly two groups exist — `"Admin"` and `"Member"` — created by
+**Decision:** Exactly two groups exist: `"Admin"` and `"Member"`: created by
 the idempotent `add_groups` management command and by `get_or_create` at
 runtime. Views are guarded by mixins in `user/mixins.py`
 (`AdminRequiredMixin`, `MemberRequiredMixin`, `AdminOrOwnerRequiredMixin`);
@@ -43,7 +43,7 @@ user see/do this" in one query and is editable from the Django admin.
 - `AdminRequiredMixin` = groups `["Admin"]`.
 - Superusers are added to `"Admin"` automatically in
   `UserManager.create_superuser`.
-- A user's *group* does not control login — that is the `is_active` flag (see
+- A user's *group* does not control login: that is the `is_active` flag (see
   decision 3).
 
 ---
@@ -57,7 +57,7 @@ user see/do this" in one query and is editable from the Django admin.
 **Why:** The site wants anyone from the college to be able to sign up, but the
 club needs to verify members before granting access to internal data. Because
 Django's `authenticate()` refuses inactive users, an unapproved account simply
-cannot log in — no extra gate needed.
+cannot log in: no extra gate needed.
 
 **Consequences:**
 - Emails on registration: the applicant gets "registration received"; admins
@@ -148,7 +148,7 @@ recompose the homepage without a developer.
 
 **Consequences:**
 - Each content model also has `display` (show this specific item) and `order`
-  (sort position) fields — a per-item layer on top of the per-section flag.
+  (sort position) fields: a per-item layer on top of the per-section flag.
 - Public queries filter `display=True` and `order_by("order")`.
 
 ---
@@ -159,8 +159,8 @@ recompose the homepage without a developer.
 `order = IntegerField(default=0)` and `display = BooleanField(default=True)`,
 and the homepage sorts by `order` while filtering `display`.
 
-**Why:** Gives admins fine-grained control — hide a stale project, pin a
-featured event to the front — while keeping one consistent convention across
+**Why:** Gives admins fine-grained control: hide a stale project, pin a
+featured event to the front: while keeping one consistent convention across
 all content types. Sliders pick up the sorted list directly.
 
 ---
@@ -174,7 +174,7 @@ so Django uses PyMySQL; `mysqlclient` must never be added.
 
 **Why:** Local development should be zero-infrastructure (a file-based SQLite
 DB), while Docker/production needs a real server with MySQL 8. PyMySQL is a
-pure-Python driver that installs cleanly cross-platform — a real convenience
+pure-Python driver that installs cleanly cross-platform: a real convenience
 for Windows contributors, for whom `mysqlclient` needs a C compiler.
 
 **Consequences:** Env `MYSQL_*` variables are only read in `mysql` mode; the
@@ -190,8 +190,8 @@ helper `send_html_email()` (`user/utils/email.py`) renders an HTML template
 plus a plain-text fallback and always injects `page_settings` and the
 request's protocol/domain.
 
-**Why:** The club runs on a Gmail address (app password), and every email —
-registration, approval, reset — should look consistent with the site, including
+**Why:** The club runs on a Gmail address (app password), and every email -
+registration, approval, reset: should look consistent with the site, including
 absolute links in a world of HTTP/HTTPS.
 
 **Consequences:** `EMAIL_HOST_USER`/`EMAIL_HOST_PASSWORD` must be set or all
@@ -200,7 +200,7 @@ Django's built-in views with overridden subject and HTML templates.
 
 ---
 
-## 11. No Celery / Redis — background tasks removed
+## 11. No Celery / Redis: background tasks removed
 
 **Decision:** Celery, Redis, and `django-celery-beat` were removed. There is no
 background-task infra today: `config/celery.py`, `events/tasks.py` (a stub
@@ -220,7 +220,7 @@ failed `migrate` on a database that never had that app).
 stack. Re-adding is a documented, reversible procedure (new migration to
 re-create the schedule, packages, settings, `config/celery.py`, a real task).
 Any DB that already applied the old `django_celery_beat` migrations keeps its
-orphaned tables — harmless, and droppable manually.
+orphaned tables: harmless, and droppable manually.
 
 ---
 
@@ -299,7 +299,7 @@ context. Members should see their own work; only admins see everything.
 
 **Why:** A fresh deploy needs assets collected, schema migrated, and groups
 created before serving traffic. Making it the entrypoint means deploys are
-self-healing — no manual `manage.py` steps on the cluster.
+self-healing: no manual `manage.py` steps on the cluster.
 
 ---
 
@@ -326,7 +326,7 @@ alternate release workflows).
 in-memory) for one hour and purged on save (`pages/models.py`,
 `pages/context_processors.py`).
 
-**Why:** Cheapest correct approach for a single-replica app — no cache
+**Why:** Cheapest correct approach for a single-replica app: no cache
 round-trip for the one value every page needs. (Redis/Celery were removed, so
 the in-memory cache is the only cache in play.)
 
@@ -363,7 +363,7 @@ only active when `DEBUG` is off.
 interpreted and displayed in Kathmandu time instead of shifting by +5:45.
 
 **Consequence:** Values are still stored as absolute UTC timestamps in the DB,
-so existing rows are unaffected — only display/interpretation changed. No
+so existing rows are unaffected: only display/interpretation changed. No
 migration required.
 
 ---
@@ -371,7 +371,7 @@ migration required.
 ## 21. Tailwind CDN is dev-only; CDN assets are SRI-pinned
 
 **Decision:** The `cdn.tailwindcss.com` JIT script in `templates/base.html` is
-**dev-only** — it compiles styles at runtime in the browser, which is slow and
+**dev-only**: it compiles styles at runtime in the browser, which is slow and
 fragile for production. It is intentionally kept for now; switching to a
 compiled CSS pipeline (e.g. a build step producing a static stylesheet) is the
 intended future change and is **out of scope** for the current pass.

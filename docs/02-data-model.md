@@ -122,7 +122,7 @@ erDiagram
     }
 ```
 
-## BaseModel — the shared foundation (`audit/models.py`)
+## BaseModel: the shared foundation (`audit/models.py`)
 
 Every content model adds these fields automatically:
 
@@ -134,16 +134,16 @@ Every content model adds these fields automatically:
 
 Two managers:
 
-- `objects` — `ActiveManager`; **excludes** soft-deleted rows. This is the
+- `objects`: `ActiveManager`; **excludes** soft-deleted rows. This is the
   default, so normal queries never see deleted records.
-- `objects_all` — the plain manager; returns everything (used by admin/audit).
+- `objects_all`: the plain manager; returns everything (used by admin/audit).
 
 Behavior:
 
 - `save()` writes the row, then creates an `AuditLog` row (`create` vs `update`)
   with a **JSON snapshot** of every field (FKs as `"[pk]label"`, M2M as lists).
   Pass `no_audit=True` to skip the log (used internally by `delete()`).
-- `delete()` does **not** remove the row — it sets `deleted_at = now` and
+- `delete()` does **not** remove the row: it sets `deleted_at = now` and
   records an `AuditLog` with action `delete`.
 - The audit entry's `user` is resolved automatically from thread-locals
   (set by `CurrentUserMiddleware`), falling back to the model itself or its
@@ -159,7 +159,7 @@ Behavior:
 
 ### `User` (`user/models.py`)
 
-- Extends Django's `AbstractUser` but sets `username = None` — **email is the
+- Extends Django's `AbstractUser` but sets `username = None`: **email is the
   login identifier** (`USERNAME_FIELD = "email"`, unique).
 - Extra profile fields: `faculty`, `batch`, `phone`, `interested_topics`.
 - `is_active` doubles as the **registration approval gate**: new registrations
@@ -175,7 +175,7 @@ A plain (non-audited) model storing `model_name`, `object_id`, `action`
 (`create`/`update`/`delete`), an optional JSON `changes` snapshot and the
 performing `user`. This is the raw feed shown in the dashboard audit log.
 
-### `PageSettings` (`pages/models.py`) — singleton
+### `PageSettings` (`pages/models.py`): singleton
 
 One row (forced `pk = 1`) holding club identity (`org_name`, `page_icon`,
 `institution_name/url`) and the **section-visibility flags** (`show_banner`,
@@ -183,7 +183,7 @@ One row (forced `pk = 1`) holding club identity (`org_name`, `page_icon`,
 `show_resources`, `show_events`, `show_footer`). Cached in memory for 1 hour;
 the cache is purged on save.
 
-### `AboutUs` (`pages/models.py`) — singleton
+### `AboutUs` (`pages/models.py`): singleton
 
 One row (`pk = 1`) with club story, image, location and contact links. Used on
 the homepage banner/about sections and to decorate the login/register pages.
