@@ -7,7 +7,7 @@
 
 <div class="max-w-5xl mx-auto">
 
-  <form method="POST" class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-lg space-y-6">
+  <form method="POST" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-lg space-y-6">
     {% csrf_token %}
 
     <h2 class="text-2xl font-semibold text-slate-100 mb-4">{{ page_title }}</h2>
@@ -19,7 +19,7 @@
         <label class="text-sm text-slate-300 mb-1">First Name</label>
         <input type="text" name="first_name"
                value="{{ form.first_name.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <!-- Last Name -->
@@ -27,7 +27,7 @@
         <label class="text-sm text-slate-300 mb-1">Last Name</label>
         <input type="text" name="last_name"
                value="{{ form.last_name.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <!-- Email -->
@@ -35,7 +35,7 @@
         <label class="text-sm text-slate-300 mb-1">Email</label>
         <input type="email" name="email"
                value="{{ form.email.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <!-- Phone -->
@@ -43,14 +43,14 @@
         <label class="text-sm text-slate-300 mb-1">Phone</label>
         <input type="text" name="phone"
                value="{{ form.phone.value|default_if_none:'' }}"
-               class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+               class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
       </div>
 
       <!-- Faculty -->
       <div class="flex flex-col">
         <label class="text-sm text-slate-300 mb-1">Faculty</label>
         <select name="faculty"
-                class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+                class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
           <option value="">Select Faculty</option>
           {% for value, label in faculty_choices %}
           <option value="{{ value }}" {% if form.faculty.value == value %}selected{% endif %}>{{ label }}</option>
@@ -62,7 +62,7 @@
       <div class="flex flex-col">
         <label class="text-sm text-slate-300 mb-1">Batch</label>
         <select name="batch"
-                class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+                class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
           <option value="">Select Batch</option>
           {% for value, label in batch_choices %}
           <option value="{{ value }}" {% if form.batch.value == value %}selected{% endif %}>{{ label }}</option>
@@ -81,7 +81,7 @@
     </div>
 
     <!-- Actions -->
-    <div class="flex justify-between items-center pt-6 border-t border-slate-800 mt-6">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-6 border-t border-slate-800 mt-6">
       <a href="{% url 'dashboard:member_list' %}" class="text-slate-400 hover:text-slate-200">
         ← Back to Members
       </a>

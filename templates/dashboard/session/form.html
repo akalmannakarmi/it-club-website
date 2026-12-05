@@ -8,7 +8,7 @@
 <div class="max-w-6xl mx-auto">
 
 <form method="POST"
-      class="bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-lg space-y-6">
+      class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-8 shadow-lg space-y-6">
   {% csrf_token %}
 
   <h2 class="text-2xl font-semibold text-slate-100">
@@ -25,7 +25,7 @@
              name="title"
              value="{{ form.title.value|default_if_none:'' }}"
              required
-             class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200 focus:ring-2 focus:ring-indigo-500">
+             class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm focus:ring-2 focus:ring-indigo-500">
     </div>
 
     <!-- Date -->
@@ -35,7 +35,7 @@
              name="date"
              value="{{ form.date.value|date:'Y-m-d' }}"
              required
-             class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200 focus:ring-2 focus:ring-indigo-500">
+             class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm focus:ring-2 focus:ring-indigo-500">
     </div>
 
     <!-- Description -->
@@ -43,7 +43,7 @@
       <label class="text-sm text-slate-300 mb-1">Description</label>
       <textarea name="description"
                 rows="4"
-                class="bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200 focus:ring-2 focus:ring-indigo-500">{{ form.description.value|default_if_none:'' }}</textarea>
+                class="bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm focus:ring-2 focus:ring-indigo-500">{{ form.description.value|default_if_none:'' }}</textarea>
     </div>
 
   </div>
@@ -51,7 +51,7 @@
   <!-- Attendees Section -->
   <div class="pt-6 border-t border-slate-800">
 
-    <div class="flex justify-between items-center mb-3">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-3">
       <label class="text-lg font-medium text-slate-200">
         Attendees
       </label>
@@ -66,7 +66,7 @@
     <input type="text"
            id="attendeeSearch"
            placeholder="Search member..."
-           class="w-full mb-4 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+           class="w-full mb-4 bg-slate-950 border border-slate-800 rounded-xl min-h-11 px-4 py-2.5 text-base text-slate-200 sm:text-sm">
 
     <!-- Scrollable Members List -->
     <div class="max-h-72 overflow-y-auto bg-slate-950 border border-slate-800 rounded-xl p-4">
@@ -100,7 +100,7 @@
   </div>
 
   <!-- Actions -->
-  <div class="flex justify-between items-center pt-6 border-t border-slate-800 mt-6">
+  <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between pt-6 border-t border-slate-800 mt-6">
 
     <a href="{% url 'dashboard:session_list' %}"
        class="text-slate-400 hover:text-slate-200 transition">

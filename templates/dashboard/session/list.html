@@ -6,7 +6,7 @@
 {% block subcontent %}
 
 <!-- Header -->
-<div class="flex justify-between items-center mb-6">
+<div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
   <div>
     <h1 class="text-2xl font-semibold text-slate-100">Sessions</h1>
     <p class="text-slate-400 text-sm">Manage training sessions & attendance</p>
@@ -14,8 +14,11 @@
 
   {% if is_admin %}
   <a href="{% url 'dashboard:session_create' %}"
-     class="px-4 py-2 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition">
-    ➕ Create Session
+     class="inline-flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-indigo-500/10 px-4 py-3 text-indigo-400 transition hover:bg-indigo-500/20 max-md:min-h-11 sm:w-auto">
+    <svg aria-hidden="true" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/>
+    </svg>
+    Create Session
   </a>
   {% endif %}
 </div>
@@ -28,19 +31,17 @@
          name="search"
          value="{{ request.GET.search }}"
          placeholder="Search session title..."
-         class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
+         class="min-h-11 w-full min-w-0 text-base flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-2 text-slate-200">
 
-  <button type="submit"
-          class="bg-indigo-600 hover:bg-indigo-700 rounded-xl px-6 py-2 font-semibold">
+  <button type="submit" class="max-md:min-h-11 bg-indigo-600 hover:bg-indigo-700 rounded-xl px-6 py-2 font-semibold">
     Search
   </button>
 </form>
 
 <!-- Table -->
-<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
-
-  <table class="w-full text-sm">
-    <thead class="bg-slate-800 text-slate-300">
+<div class="bg-transparent md:overflow-hidden md:rounded-2xl md:border md:border-slate-800 md:bg-slate-900">
+  <table class="block w-full min-w-0 text-sm md:table">
+    <thead class="hidden bg-slate-800 text-slate-300 md:table-header-group">
       <tr>
         <th class="px-4 py-3 text-left">Title</th>
         <th class="px-4 py-3">Date</th>
@@ -49,33 +50,30 @@
       </tr>
     </thead>
 
-    <tbody class="divide-y divide-slate-800">
+    <tbody class="block min-w-0 md:table-row-group">
       {% for session in sessions %}
-      <tr class="hover:bg-slate-800/40 transition">
-        <td class="px-4 py-3 text-slate-100 font-medium">
-          {{ session.title }}
-        </td>
+      <tr class="mb-4 block rounded-2xl border border-slate-800 bg-slate-900 p-4 last:mb-0 md:mb-0 md:table-row md:rounded-none md:border-0 md:bg-transparent md:p-0 md:transition md:hover:bg-slate-800/40">
+        <td class="block min-w-0 border-b border-slate-800/60 pb-3 md:table-cell md:border-0 md:px-4 md:py-3"><div class="min-w-0 break-words">{{ session.title }}</div></td>
 
-        <td class="px-4 py-3 text-center text-slate-400">
-          {{ session.date }}
-        </td>
+        <td class="flex min-w-0 items-start justify-between gap-3 border-b border-slate-800/60 py-2 last:border-0 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Date</span><span class="min-w-0 break-words text-right md:text-left">{{ session.date }}</span></td>
 
-        <td class="px-4 py-3 text-center">
-          <span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-400">
+        <td class="flex min-w-0 items-start justify-between gap-3 border-b border-slate-800/60 py-2 last:border-0 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Attendees</span><span class="min-w-0 break-words text-right md:text-left"><span class="px-3 py-1 rounded-full text-xs bg-indigo-500/10 text-indigo-400">
             {{ session.attendees.count }} Attendees
-          </span>
-        </td>
+          </span></span></td>
 
-        <td class="px-4 py-3 text-right">
-          <div class="flex justify-end gap-3">
+        <td class="flex min-w-0 items-center justify-between gap-3 border-t border-slate-800/60 pt-3 md:table-cell md:border-0 md:px-4 md:py-3"><span class="shrink-0 text-[11px] font-semibold uppercase tracking-wider text-slate-500 md:hidden">Actions</span><div class="flex min-w-0 items-center justify-end gap-2">
             <a href="{% url 'dashboard:session_detail' session.id %}"
-               class="text-indigo-400 hover:underline text-sm">
+               class="inline-flex min-h-11 items-center rounded-lg px-2 text-indigo-400 hover:bg-indigo-500/10 hover:underline text-sm">
               Details
             </a>
             {% if is_admin %}
             <a href="{% url 'dashboard:session_edit' session.id %}"
-               class="text-indigo-400 hover:underline text-sm">
-              Edit
+               aria-label="Edit session"
+               title="Edit session"
+               class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-indigo-400 transition hover:bg-indigo-500/10">
+              <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m16 5 3 3M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z"/>
+              </svg>
             </a>
 
             <form method="POST"
@@ -83,13 +81,16 @@
               {% csrf_token %}
               <button type="submit"
                       onclick="return confirm('Delete this session?')"
-                      class="text-red-400 hover:underline text-sm">
-                Delete
+                      aria-label="Delete session"
+                      title="Delete session"
+                      class="inline-flex h-11 w-11 items-center justify-center rounded-lg text-red-400 transition hover:bg-red-500/10">
+                <svg aria-hidden="true" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"/>
+                </svg>
               </button>
             </form>
             {% endif %}
-          </div>
-        </td>
+          </div></td>
       </tr>
       {% empty %}
       <tr>
@@ -104,17 +105,17 @@
 
 <!-- Pagination -->
 {% if is_paginated %}
-<div class="mt-6 flex items-center justify-between bg-slate-900 border border-slate-800 rounded-2xl px-4 py-3">
+<div class="mt-6 flex flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
 
   <div class="text-sm text-slate-400">
     Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
   </div>
 
-  <div class="flex items-center gap-2">
+  <div class="flex flex-wrap items-center justify-center gap-2">
 
     {% if page_obj.has_previous %}
       <a href="?page=1{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
-         class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+         class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm sm:inline-flex">
         First
       </a>
 
@@ -144,7 +145,7 @@
       </a>
 
       <a href="?page={{ page_obj.paginator.num_pages }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}"
-         class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">
+         class="hidden px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm sm:inline-flex">
         Last
       </a>
     {% endif %}

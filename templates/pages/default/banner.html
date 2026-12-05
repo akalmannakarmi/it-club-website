@@ -4,7 +4,7 @@
   <div aria-hidden="true" class="pointer-events-none absolute -right-40 -top-40 h-[36rem] w-[36rem] rounded-full bg-brand-100/50 blur-3xl"></div>
   <div aria-hidden="true" class="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-brand-100/40 blur-3xl"></div>
 
-  <div class="relative mx-auto max-w-7xl px-4 pt-32 pb-20 sm:px-6 lg:px-8 lg:pt-36 lg:pb-28">
+  <div class="relative mx-auto max-w-7xl px-4 pt-28 pb-14 sm:px-6 sm:pt-32 sm:pb-20 lg:px-8 lg:pt-36 lg:pb-28">
     <div class="grid items-center gap-14 lg:grid-cols-2">
       <div data-aos="fade-up">
         <span class="inline-flex items-center gap-2 rounded-full border border-accent-200 bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-700 shadow-sm">
@@ -15,21 +15,21 @@
           Community of builders
         </span>
 
-        <h1 class="mt-6 font-heading text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-          We are <span class="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">{{ page_settings.org_name }}</span>
+        <h1 class="mt-6 font-heading text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl md:text-5xl lg:text-6xl">
+          We are <span class="break-words bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">{{ page_settings.org_name }}</span>
         </h1>
 
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-          {{ aboutus.caption|default:"We explore, build and ship real technology together — from workshops and hackathons to open-source projects." }}
+          {{ aboutus.caption|default:"We explore, build and ship real technology together: from workshops and hackathons to open-source projects." }}
         </p>
 
         <div class="mt-9 flex flex-wrap items-center gap-4">
           {% if user.is_authenticated %}
-            <a href="{% url 'dashboard:home' %}" class="inline-flex h-12 items-center justify-center rounded-xl bg-accent-600 px-7 text-sm font-semibold text-white shadow-sm shadow-accent-600/30 transition-colors duration-150 hover:bg-accent-700">
+            <a href="{% url 'dashboard:home' %}" class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent-600 px-7 text-sm font-semibold text-white shadow-sm shadow-accent-600/30 transition-colors duration-150 hover:bg-accent-700 sm:w-auto">
               Go to Dashboard
             </a>
           {% else %}
-            <a href="{% url 'user:register' %}" class="inline-flex h-12 items-center justify-center rounded-xl bg-accent-600 px-7 text-sm font-semibold text-white shadow-sm shadow-accent-600/30 transition-colors duration-150 hover:bg-accent-700">
+            <a href="{% url 'user:register' %}" class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-accent-600 px-7 text-sm font-semibold text-white shadow-sm shadow-accent-600/30 transition-colors duration-150 hover:bg-accent-700 sm:w-auto">
               Join the Club
             </a>
           {% endif %}
@@ -37,20 +37,20 @@
 
         <!-- Stats -->
         <dl class="mt-12 grid max-w-xl grid-cols-3 gap-2 sm:gap-4">
-          <div class="rounded-2xl border border-line border-t-2 border-t-accent-400 bg-white px-2 py-4 text-center shadow-sm sm:px-4 sm:py-5">
+          <div class="rounded-2xl border border-line border-t-2 border-t-accent-400 bg-white px-2 py-3 text-center shadow-sm sm:px-4 sm:py-5">
             <dt class="sr-only">Projects</dt>
-            <dd class="font-heading text-2xl font-bold tracking-tight text-brand-700 sm:text-3xl">{{ projects|length }}</dd>
-            <dd class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-slate-500 sm:text-[11px]">Projects</dd>
+            <dd class="font-heading text-xl font-bold tracking-tight text-brand-700 sm:text-2xl md:text-3xl">{{ projects|length }}</dd>
+            <dd class="mt-1 text-[10px] font-semibold uppercase leading-tight tracking-wider text-slate-500 sm:text-[11px]">Projects</dd>
           </div>
-          <div class="rounded-2xl border border-line border-t-2 border-t-brand-400 bg-white px-2 py-4 text-center shadow-sm sm:px-4 sm:py-5">
+          <div class="rounded-2xl border border-line border-t-2 border-t-brand-400 bg-white px-2 py-3 text-center shadow-sm sm:px-4 sm:py-5">
             <dt class="sr-only">Upcoming events</dt>
-            <dd class="font-heading text-2xl font-bold tracking-tight text-brand-700 sm:text-3xl">{{ upcomingEvents|length }}</dd>
-            <dd class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-slate-500 sm:text-[11px]">Upcoming</dd>
+            <dd class="font-heading text-xl font-bold tracking-tight text-brand-700 sm:text-2xl md:text-3xl">{{ upcomingEvents|length }}</dd>
+            <dd class="mt-1 text-[10px] font-semibold uppercase leading-tight tracking-wider text-slate-500 sm:text-[11px]">Upcoming</dd>
           </div>
-          <div class="rounded-2xl border border-line border-t-2 border-t-brand-400 bg-white px-2 py-4 text-center shadow-sm sm:px-4 sm:py-5">
+          <div class="rounded-2xl border border-line border-t-2 border-t-brand-400 bg-white px-2 py-3 text-center shadow-sm sm:px-4 sm:py-5">
             <dt class="sr-only">Resources</dt>
-            <dd class="font-heading text-2xl font-bold tracking-tight text-brand-700 sm:text-3xl">{{ resources|length }}</dd>
-            <dd class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-slate-500 sm:text-[11px]">Resources</dd>
+            <dd class="font-heading text-xl font-bold tracking-tight text-brand-700 sm:text-2xl md:text-3xl">{{ resources|length }}</dd>
+            <dd class="mt-1 text-[10px] font-semibold uppercase leading-tight tracking-wider text-slate-500 sm:text-[11px]">Resources</dd>
           </div>
         </dl>
       </div>

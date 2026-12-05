@@ -44,4 +44,4 @@ Developers and IT Club members contributing to or deploying the project.
 ---
 
 ## 📌 Project Status
-Early development stage — structure and features may change.
+Early development stage: structure and features may change.
